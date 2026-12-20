@@ -1,0 +1,3154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#f85a69">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="catarina fit">
+  <link rel="manifest" href="manifest.json">
+  <title>catarina fit — Plano de Treinamento</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23f85a69'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23FFFFFF'%3ECF%3C/text%3E%3C/svg%3E">
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN SYSTEM — ROSA CORAL (#f85a69) PREDOMINANTE + HARMONIA SUAVE
+       ========================================================================== */
+    :root {
+      --bg-main: #FFF2F4;
+      --bg-outer: #FCE4E8;
+      --surface-card: #FFFFFF;
+      --surface-soft: #FFF7F8;
+      --surface-tint: #FFE4E8;
+      --border-soft: #FAD2D8;
+      --border-strong: #F4B5BF;
+
+      --pink: #f85a69;
+      --pink-light: #ff7584;
+      --pink-dark: #D93848;
+      --pink-grad: linear-gradient(135deg, #f85a69 0%, #FF7B89 100%);
+      --pink-hero: linear-gradient(155deg, #f85a69 0%, #ff7584 100%);
+
+      --text-primary: #2B1117;
+      --text-secondary: #7D4C56;
+      --text-muted: #A67B84;
+
+      --green: #10B981;
+      --green-soft: #ECFDF5;
+      --violet: #8B5CF6;
+      --violet-soft: #F5F3FF;
+      --amber: #F59E0B;
+      --amber-soft: #FFFBEB;
+
+      --shadow-card: 0 6px 20px rgba(248, 90, 105, 0.10);
+      --shadow-pink: 0 8px 22px rgba(248, 90, 105, 0.28);
+
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-outer);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.45;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Container Mobile-First Centralizado */
+    .app-shell {
+      position: relative;
+      max-width: 480px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-main);
+      box-shadow: 0 0 48px rgba(217, 56, 72, 0.12);
+      padding-bottom: calc(86px + var(--safe-bottom));
+    }
+
+    /* ==========================================================================
+       2. CABEÇALHO HERO ROSA, LOGO E SUB-ABAS
+       ========================================================================== */
+    .hero-header {
+      position: relative;
+      background: var(--pink-hero);
+      color: #FFFFFF;
+      padding: calc(16px + var(--safe-top)) 20px 20px 20px;
+      border-radius: 0 0 26px 26px;
+      box-shadow: 0 8px 24px rgba(248, 90, 105, 0.22);
+      overflow: hidden;
+    }
+
+    .hero-header::before {
+      content: '';
+      position: absolute;
+      top: -40px;
+      right: -30px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+      pointer-events: none;
+    }
+
+    .top-bar {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .page-title {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: #FFFFFF;
+    }
+
+    /* Logo "catarina fit" com arco sorridente */
+    .brand-logo {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      user-select: none;
+      color: #FFFFFF;
+    }
+
+    .brand-name {
+      position: relative;
+      display: inline-block;
+      padding-bottom: 6px;
+    }
+
+    .brand-smile {
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      bottom: 0;
+      height: 8px;
+    }
+
+    .brand-fit {
+      color: #FFE4E8;
+      font-weight: 700;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-hero-btn {
+      height: 36px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(6px);
+      transition: background 0.15s ease;
+    }
+
+    .pill-hero-btn:active {
+      background: rgba(255, 255, 255, 0.30);
+    }
+
+    .circle-hero-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .circle-hero-btn:active {
+      background: rgba(255, 255, 255, 0.32);
+    }
+
+    /* Sub-abas horizontais dentro do header rosa */
+    .sub-tabs {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-top: 14px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .sub-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sub-tab-btn {
+      position: relative;
+      padding: 6px 0 10px 0;
+      font-size: 14.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.72);
+      white-space: nowrap;
+      transition: color 0.15s ease;
+    }
+
+    .sub-tab-btn.active {
+      color: #FFFFFF;
+    }
+
+    .sub-tab-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      background: #FFFFFF;
+      border-radius: 99px;
+    }
+
+    /* ==========================================================================
+       3. SEÇÕES, CARDS E BOTÕES BASE
+       ========================================================================== */
+    .screen-body {
+      padding: 18px 18px 24px 18px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 20px 0 10px 0;
+    }
+
+    .section-header:first-child {
+      margin-top: 2px;
+    }
+
+    .section-title {
+      font-size: 17.5px;
+      font-weight: 800;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    .section-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--pink);
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .intro-copy {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin: 0 0 14px 0;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .card + .card {
+      margin-top: 12px;
+    }
+
+    .btn-pink {
+      width: 100%;
+      height: 48px;
+      border-radius: 999px;
+      background: var(--pink-grad);
+      color: #FFFFFF;
+      font-size: 15px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: var(--shadow-pink);
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-pink:active {
+      transform: scale(0.98);
+      opacity: 0.92;
+    }
+
+    .btn-pink.rect {
+      border-radius: var(--radius-md);
+      height: 52px;
+      font-size: 16px;
+    }
+
+    .btn-soft-pill {
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--surface-tint);
+      border: 1px solid var(--border-soft);
+      color: var(--pink-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-soft-pill:active {
+      background: #FFD1D9;
+    }
+
+    /* ==========================================================================
+       4. TELA INÍCIO — STREAK, MEU TREINO, CARDIO E RESUMO SAÚDE
+       ========================================================================== */
+    .streak-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 14px 14px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .streak-count {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding-right: 10px;
+      border-right: 1px solid var(--border-soft);
+      min-width: 66px;
+    }
+
+    .streak-top {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--pink);
+    }
+
+    .streak-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .week-strip {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      text-align: center;
+    }
+
+    .day-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 2px;
+      border-radius: 10px;
+    }
+
+    .day-col.is-today {
+      background: var(--surface-tint);
+    }
+
+    .day-letter {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .day-col.is-today .day-letter {
+      color: var(--pink-dark);
+    }
+
+    .day-num {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Card de Treino */
+    .workout-card {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+
+    .workout-card:active {
+      transform: scale(0.985);
+    }
+
+    .workout-card + .workout-card {
+      margin-top: 11px;
+    }
+
+    .workout-card.recommended {
+      border: 1.5px solid var(--pink);
+      background: linear-gradient(145deg, #FFFFFF 0%, #FFF5F7 100%);
+    }
+
+    .letter-badge {
+      width: 42px;
+      height: 42px;
+      min-width: 42px;
+      border-radius: 13px;
+      background: var(--pink-grad);
+      color: #FFFFFF;
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(248, 90, 105, 0.25);
+    }
+
+    .letter-badge.meta {
+      background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+    }
+
+    .letter-badge.fds {
+      background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
+      font-size: 12px;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+    }
+
+    .workout-card-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .rec-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--pink-dark);
+      background: var(--surface-tint);
+      padding: 2px 9px;
+      border-radius: 999px;
+      margin-bottom: 5px;
+    }
+
+    .workout-card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 3px 0;
+      line-height: 1.25;
+    }
+
+    .workout-card-meta {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .mini-progress-tag {
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    .chevron {
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    /* Barra de progresso */
+    .goal-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding: 0 2px;
+    }
+
+    .goal-progress-text {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .goal-progress-text strong {
+      color: var(--text-primary);
+    }
+
+    .thin-bar-track {
+      flex: 1;
+      height: 7px;
+      background: #FAD2D8;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .thin-bar-fill {
+      height: 100%;
+      background: var(--pink-grad);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    /* Mini Card Saúde no Início */
+    .health-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .health-mini-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .health-mini-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .health-mini-val {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 2px;
+    }
+
+    .health-mini-delta {
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 1px;
+    }
+
+    /* ==========================================================================
+       5. TELA EXECUÇÃO DO TREINO (OVERLAY FULLSCREEN)
+       ========================================================================== */
+    .exec-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: var(--bg-main);
+      display: none;
+      flex-direction: column;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .exec-overlay.open {
+      display: flex;
+    }
+
+    .exec-header {
+      background: var(--pink-hero);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: calc(14px + var(--safe-top)) 16px 14px 16px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(248, 90, 105, 0.22);
+    }
+
+    .exec-timer-btn {
+      font-size: 16px;
+      font-weight: 700;
+      color: #FFFFFF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.20);
+      border: 1px solid rgba(255, 255, 255, 0.30);
+      letter-spacing: 0.03em;
+    }
+
+    .exec-timer-btn.running {
+      background: #FFFFFF;
+      color: var(--pink-dark);
+    }
+
+    .exec-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 16px calc(100px + var(--safe-bottom)) 16px;
+    }
+
+    .exec-title {
+      font-size: 21px;
+      font-weight: 800;
+      margin: 0 0 3px 0;
+      color: var(--text-primary);
+    }
+
+    .exec-subtitle {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0 0 12px 0;
+    }
+
+    /* Card de Exercício */
+    .ex-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+      margin-bottom: 14px;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .ex-card.rest-done-flash {
+      border-color: var(--pink);
+      box-shadow: 0 0 0 3px rgba(248, 90, 105, 0.28);
+    }
+
+    .biset-banner {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 14px;
+      background: var(--violet-soft);
+      border-bottom: 1px solid #E9D5FF;
+      color: var(--violet);
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .ex-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+    }
+
+    .ex-checkbox {
+      width: 24px;
+      height: 24px;
+      min-width: 24px;
+      border-radius: 8px;
+      border: 2px solid var(--border-strong);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: all 0.15s ease;
+    }
+
+    .ex-checkbox.checked {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #FFFFFF;
+    }
+
+    .ex-thumb {
+      position: relative;
+      width: 58px;
+      height: 58px;
+      min-width: 58px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #FFF0F2, #FFE0E5);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink);
+      flex-shrink: 0;
+    }
+
+    .ex-num-badge {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      background: var(--pink);
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 1.5px 5px;
+      border-radius: 5px;
+      line-height: 1.1;
+    }
+
+    .ex-main-click {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .ex-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin: 0 0 3px 0;
+      line-height: 1.3;
+    }
+
+    .ex-card.is-complete .ex-name {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .ex-meta-line {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .ex-meta-line strong {
+      color: var(--pink);
+      font-weight: 700;
+    }
+
+    .ex-obs {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.35;
+    }
+
+    .tech-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+    }
+
+    .tech-badge.drop { background: var(--surface-tint); color: var(--pink-dark); }
+    .tech-badge.biset { background: var(--violet-soft); color: var(--violet); }
+    .tech-badge.iso { background: var(--amber-soft); color: #B45309; }
+
+    .ex-note-pill {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--pink-dark);
+      background: var(--surface-tint);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .ex-divider {
+      height: 1px;
+      background: var(--border-soft);
+      border: none;
+      margin: 0;
+    }
+
+    /* Descanso + Stepper horizontal de séries */
+    .ex-rest-section {
+      padding: 11px 14px 14px 14px;
+      background: var(--surface-soft);
+    }
+
+    .ex-rest-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .ex-rest-left {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .ex-rest-clock {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .ex-rest-clock.active {
+      color: var(--pink);
+    }
+
+    .ex-rest-label {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .ex-rest-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .mini-adjust-btn {
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 7px;
+      background: var(--surface-tint);
+      color: var(--pink-dark);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .rest-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+    }
+
+    .rest-icon-btn.active {
+      color: #FFFFFF;
+      background: var(--pink);
+      border-color: var(--pink);
+    }
+
+    .stepper-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+    }
+
+    .step-node {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 2px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s ease, background 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .step-node:active {
+      transform: scale(0.9);
+    }
+
+    .step-node.done {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: #FFFFFF;
+    }
+
+    .step-connector {
+      flex: 1;
+      height: 4px;
+      background: #FAD2D8;
+      margin: 0 5px;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .step-connector-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--pink);
+      border-radius: 99px;
+      transition: width 0.35s linear;
+    }
+
+    .exec-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 12px 16px calc(14px + var(--safe-bottom)) 16px;
+      background: linear-gradient(to top, var(--bg-main) 75%, rgba(255, 242, 244, 0));
+    }
+
+    /* ==========================================================================
+       6. TELA SAÚDE — CARROSSEL, ANÉIS SVG, GRÁFICO EMPILHADO E TABELAS
+       ========================================================================== */
+    .insight-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .insight-header {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 10px;
+    }
+
+    .sparkle-circle {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--surface-tint);
+      color: var(--pink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .insight-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .insight-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin: 2px 0 0 0;
+    }
+
+    .insight-text {
+      font-size: 13.8px;
+      color: var(--text-primary);
+      line-height: 1.5;
+      margin: 0 0 16px 0;
+    }
+
+    .carousel-dots {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #F4B5BF;
+      transition: all 0.2s ease;
+    }
+
+    .carousel-dot.active {
+      background: var(--pink);
+      width: 22px;
+      border-radius: 99px;
+    }
+
+    /* 3 Anéis SVG */
+    .rings-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .ring-item {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ring-svg-wrap {
+      position: relative;
+      width: 84px;
+      height: 84px;
+    }
+
+    .ring-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .ring-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .ring-delta {
+      font-size: 10.5px;
+      font-weight: 700;
+    }
+
+    .ring-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* Gráfico de Barras Empilhadas (Estilo OpenLife Clinic) */
+    .chart-card {
+      background: var(--surface-card);
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .chart-legend {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    .stacked-bars-wrap {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-around;
+      gap: 12px;
+      height: 180px;
+      padding: 20px 6px 4px 6px;
+      border-bottom: 1.5px solid var(--border-soft);
+    }
+
+    .bar-col {
+      flex: 1;
+      max-width: 72px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .bar-total-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 5px;
+    }
+
+    .bar-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      border-radius: 10px 10px 4px 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(248, 90, 105, 0.16);
+    }
+
+    .bar-seg-lean {
+      background: var(--pink);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bar-seg-fat {
+      background: #FBBF24;
+      color: #78350F;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bar-dates-row {
+      display: flex;
+      justify-content: space-around;
+      gap: 12px;
+      margin-top: 8px;
+      padding: 0 6px;
+    }
+
+    .bar-date-lbl {
+      flex: 1;
+      max-width: 72px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    /* Tabelas Responsivas de Saúde */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+
+    .data-table th {
+      text-align: left;
+      padding: 9px 6px;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--pink-dark);
+      background: var(--surface-soft);
+      border-bottom: 1.5px solid var(--border-soft);
+      white-space: nowrap;
+    }
+
+    .data-table th.num, .data-table td.num {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 9px 6px;
+      border-bottom: 1px solid #FCE4E8;
+      color: var(--text-primary);
+      vertical-align: middle;
+    }
+
+    .data-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .delta-pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .delta-pill.good { background: var(--green-soft); color: #047857; }
+    .delta-pill.neutral { background: #F3F4F6; color: #6B7280; }
+    .delta-pill.warn { background: var(--surface-tint); color: var(--pink-dark); }
+
+    /* ==========================================================================
+       7. BARRA DE NAVEGAÇÃO INFERIOR FIXA
+       ========================================================================== */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      max-width: 480px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-soft);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 8px calc(8px + var(--safe-bottom)) 8px;
+      box-shadow: 0 -4px 18px rgba(248, 90, 105, 0.08);
+    }
+
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      padding: 5px 0;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      transition: color 0.15s ease;
+    }
+
+    .nav-btn.active {
+      color: var(--pink);
+    }
+
+    /* ==========================================================================
+       8. MODAIS, BOTTOM-SHEETS E TOAST
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(43, 17, 23, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: #FFFFFF;
+      border-radius: 24px 24px 0 0;
+      padding: 18px 20px calc(22px + var(--safe-bottom)) 20px;
+      max-height: 86dvh;
+      overflow-y: auto;
+      animation: slideUp 0.22s ease;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(36px); opacity: 0.4; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      border-radius: 99px;
+      background: #FAD2D8;
+      margin: 0 auto 14px auto;
+    }
+
+    .sheet-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 0 0 4px 0;
+      color: var(--text-primary);
+    }
+
+    .sheet-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin: 0 0 16px 0;
+    }
+
+    .field-group {
+      margin-bottom: 13px;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .field-input, .field-textarea {
+      width: 100%;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 11px 13px;
+      font-size: 14.5px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .field-input:focus, .field-textarea:focus {
+      border-color: var(--pink);
+      background: #FFFFFF;
+    }
+
+    .weight-stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .weight-step-btn {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      background: var(--surface-tint);
+      color: var(--pink-dark);
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu-item-btn {
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border-soft);
+      color: var(--text-primary);
+      font-size: 14px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .menu-item-btn.danger {
+      color: var(--pink-dark);
+      background: #FFF0F2;
+      border-color: var(--border-strong);
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 120;
+      background: #2B1117;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(43, 17, 23, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      max-width: 90vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <div id="mainView"></div>
+
+    <!-- BARRA DE NAVEGAÇÃO INFERIOR -->
+    <nav class="bottom-nav" aria-label="Navegação principal">
+      <button class="nav-btn active" type="button" data-nav="inicio">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/></svg>
+        <span>Início</span>
+      </button>
+      <button class="nav-btn" type="button" data-nav="treinos">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5h11"/><path d="M6.5 17.5h11"/><path d="M4 9.5v5"/><path d="M20 9.5v5"/><path d="M6.5 4v16"/><path d="M17.5 4v16"/></svg>
+        <span>Treinos</span>
+      </button>
+      <button class="nav-btn" type="button" data-nav="saude">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span>Saúde</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- TELA CHEIA DE EXECUÇÃO DO TREINO -->
+  <div id="execOverlay" class="exec-overlay" aria-hidden="true"></div>
+
+  <!-- MODAL / BOTTOM SHEET -->
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modalSheet" class="modal-sheet"></div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- INPUT OCULTO PARA IMPORTAR BACKUP -->
+  <input id="importInput" type="file" accept="application/json,.json" style="display:none">
+
+  <script>
+    'use strict';
+
+    /* ==========================================================================
+       1. DADOS DO PLANO DE TREINAMENTO — CATARINA CECILIA GOMES NUNES
+       ========================================================================== */
+    const WORKOUTS = {
+      A: {
+        id: 'A',
+        letter: 'A',
+        badgeType: 'pink',
+        dayName: 'Segunda-feira',
+        shortDay: 'Segunda',
+        focus: 'Inferiores — Quadríceps',
+        title: 'Inferiores — Quadríceps',
+        summaryMeta: '4 exercícios + 20 min HIIT Bike',
+        estMin: 55,
+        cardio: {
+          title: 'Cardio HIIT (Bicicleta)',
+          desc: '20 min (1 min forte / 1 min leve)',
+          minutes: 20,
+          position: 'bottom'
+        },
+        exercises: [
+          { id: 'A1', num: '01', icon: 'legs', name: 'Agachamento (Livre ou Smith)', sets: 4, reps: '10 a 12 reps', obs: 'Aumentar carga progressivamente', restSec: 60 },
+          { id: 'A2', num: '02', icon: 'legs', name: 'Leg Press 45º + Drop-set', sets: 4, reps: '10 reps', tag: 'Drop-set', tagClass: 'drop', obs: 'Fazer Drop-set na última série', restSec: 60 },
+          { id: 'A3', num: '03', icon: 'legs', name: 'Cadeira Extensora (Isometria)', sets: 4, reps: '12 reps', tag: 'Isometria', tagClass: 'iso', obs: 'Segurar 2s em isometria no topo', restSec: 45 },
+          { id: 'A4', num: '04', icon: 'legs', name: 'Panturrilha (Leg Press ou Máquina)', sets: 5, reps: '15 a 20 reps', obs: 'Intervalo curto de 30s', restSec: 30 }
+        ]
+      },
+      B: {
+        id: 'B',
+        letter: 'B',
+        badgeType: 'pink',
+        dayName: 'Terça-feira',
+        shortDay: 'Terça',
+        focus: 'Superiores e Core — Costas e Bíceps',
+        title: 'Superiores e Core — Costas e Bíceps',
+        summaryMeta: '4 exercícios + 20 min HIIT Esteira',
+        estMin: 55,
+        cardio: {
+          title: 'Cardio HIIT (Esteira)',
+          desc: '20 min (1 min corrida / 1 min caminhada)',
+          minutes: 20,
+          position: 'bottom'
+        },
+        exercises: [
+          {
+            id: 'B1', num: '01', icon: 'cable',
+            name: 'Bi-set: Puxada Frontal + Pulldown',
+            biset: [
+              { subId: 'B1a', name: 'Puxada Frontal', reps: '10 a 12 reps', icon: 'cable' },
+              { subId: 'B1b', name: 'Pulldown', reps: '10 a 12 reps', icon: 'cable' }
+            ],
+            sets: 3, reps: '10 a 12 reps cada', tag: 'Bi-set', tagClass: 'biset',
+            obs: 'Executar os dois em sequência sem descanso', restSec: 60
+          },
+          { id: 'B2', num: '02', icon: 'barbell', name: 'Remada Curvada (Máquina ou Livre)', sets: 4, reps: '10 reps', obs: 'Controle total na fase excêntrica', restSec: 60 },
+          { id: 'B3', num: '03', icon: 'dumbbell', name: 'Rosca Direta + Drop-set', sets: 3, reps: '10 reps', tag: 'Drop-set', tagClass: 'drop', obs: 'Drop-set na última série', restSec: 45 },
+          { id: 'B4', num: '04', icon: 'core', name: 'Prancha Isométrica (Progressão)', sets: 4, reps: '45 a 60 seg', tag: 'Isometria', tagClass: 'iso', obs: 'Abdômen contraído e coluna alinhada', restSec: 45 }
+        ]
+      },
+      M: {
+        id: 'M',
+        letter: 'M',
+        badgeType: 'meta',
+        dayName: 'Quarta-feira',
+        shortDay: 'Quarta',
+        focus: 'Foco em Queima',
+        title: 'Cardio Metabólico e Abdômen',
+        summaryMeta: '45 min Bike + 2 abdominais',
+        estMin: 60,
+        cardio: {
+          title: 'Bicicleta (Simulação com Carga)',
+          desc: '45 min (3 min pesado / 2 min rápido)',
+          minutes: 45,
+          position: 'top'
+        },
+        exercises: [
+          { id: 'M1', num: '01', icon: 'core', name: 'Abdominal Supra (Solo)', sets: 4, reps: '20 reps', obs: 'Expirar na subida', restSec: 45 },
+          { id: 'M2', num: '02', icon: 'core', name: 'Abdominal Infra (Elevação de Pernas)', sets: 4, reps: '15 reps', obs: 'Controlar a descida sem tirar a lombar do solo', restSec: 45 }
+        ]
+      },
+      C: {
+        id: 'C',
+        letter: 'C',
+        badgeType: 'pink',
+        dayName: 'Quinta-feira',
+        shortDay: 'Quinta',
+        focus: 'Inferiores — Posteriores e Glúteos',
+        title: 'Inferiores — Posteriores e Glúteos',
+        summaryMeta: '3 exercícios + 20 min HIIT Escada',
+        estMin: 50,
+        cardio: {
+          title: 'Cardio HIIT (Simulador de Escada)',
+          desc: '20 min (1 min forte / 1 min leve)',
+          minutes: 20,
+          position: 'bottom'
+        },
+        exercises: [
+          { id: 'C1', num: '01', icon: 'legs', name: 'Elevação Pélvica (Pico de Contração)', sets: 4, reps: '10 reps', tag: 'Isometria', tagClass: 'iso', obs: 'Segurar 3s no topo em cada repetição', restSec: 60 },
+          { id: 'C2', num: '02', icon: 'barbell', name: 'Stiff ou Terra Romeno (Cadência Lenta)', sets: 4, reps: '10 a 12 reps', tag: 'Cadência 3s', tagClass: 'iso', obs: 'Descida controlada em 3 segundos', restSec: 60 },
+          {
+            id: 'C3', num: '03', icon: 'legs',
+            name: 'Bi-set: Cadeira Flexora + Abdutora',
+            biset: [
+              { subId: 'C3a', name: 'Cadeira Flexora', reps: '12 a 15 reps', icon: 'legs' },
+              { subId: 'C3b', name: 'Cadeira Abdutora', reps: '12 a 15 reps', icon: 'legs' }
+            ],
+            sets: 3, reps: '12 a 15 reps cada', tag: 'Bi-set', tagClass: 'biset',
+            obs: 'Fazer os dois sem descanso entre eles', restSec: 60
+          }
+        ]
+      },
+      D: {
+        id: 'D',
+        letter: 'D',
+        badgeType: 'pink',
+        dayName: 'Sexta-feira',
+        shortDay: 'Sexta',
+        focus: 'Superiores — Peito, Ombros e Tríceps',
+        title: 'Superiores — Peito, Ombros e Tríceps',
+        summaryMeta: '3 exercícios + 20 min HIIT Bike',
+        estMin: 50,
+        cardio: {
+          title: 'Cardio HIIT (Bicicleta)',
+          desc: '20 min (1 min forte / 1 min leve)',
+          minutes: 20,
+          position: 'bottom'
+        },
+        exercises: [
+          { id: 'D1', num: '01', icon: 'dumbbell', name: 'Supino Reto (Máquina ou Halteres)', sets: 4, reps: '10 a 12 reps', obs: 'Amplitude completa e controlada', restSec: 60 },
+          {
+            id: 'D2', num: '02', icon: 'dumbbell',
+            name: 'Bi-set: Desenvolvimento + Elev. Lateral',
+            biset: [
+              { subId: 'D2a', name: 'Desenvolvimento de Ombros', reps: '10 reps', icon: 'dumbbell' },
+              { subId: 'D2b', name: 'Elevação Lateral', reps: '10 reps', icon: 'dumbbell' }
+            ],
+            sets: 3, reps: '10 reps cada', tag: 'Bi-set', tagClass: 'biset',
+            obs: 'Fazer os dois sem descanso entre eles', restSec: 60
+          },
+          { id: 'D3', num: '03', icon: 'cable', name: 'Tríceps na Polia + Rest-Pause', sets: 4, reps: '12 reps', tag: 'Rest-Pause', tagClass: 'iso', obs: 'Na última: falha / 10s pausa / máx. reps', restSec: 45 }
+        ]
+      },
+      FDS: {
+        id: 'FDS',
+        letter: 'FDS',
+        badgeType: 'fds',
+        dayName: 'Sábado / Domingo',
+        shortDay: 'Sáb / Dom',
+        focus: 'Recuperação Ativa e Passiva',
+        title: 'Recuperação — Ativa e Passiva',
+        summaryMeta: 'Sáb: 45–60 min ar livre | Dom: Descanso total',
+        estMin: 50,
+        cardio: {
+          title: 'Sábado: Cardio Longo ao Ar Livre',
+          desc: '45 a 60 min (Ex: Caminhada em São Luís)',
+          minutes: 50,
+          position: 'top'
+        },
+        sundayInfo: 'Domingo: Descanso Total — Repouso absoluto para recuperação muscular.',
+        exercises: []
+      }
+    };
+
+    /* ==========================================================================
+       2. DADOS REAIS DAS AVALIAÇÕES OPENLIFE CLINIC
+       ========================================================================== */
+    const DEFAULT_ASSESSMENTS = [
+      {
+        date: '06/10/2026',
+        weight: 68.7,
+        height: 157,
+        imc: 27.9,
+        rcq: 0.77,
+        cmb: 22.2,
+        fatPct: 32.5,
+        fatClass: 'Muito alta',
+        fatMass: 22.3,
+        residualMass: 14.4,
+        leanMass: 46.4,
+        skinfoldsSum: 197,
+        density: 1.023,
+        waist: 78,
+        abdomen: 81
+      },
+      {
+        date: '05/11/2026',
+        weight: 67.2,
+        height: 157,
+        imc: 27.3,
+        rcq: 0.71,
+        cmb: 21.3,
+        fatPct: 30.5,
+        fatClass: 'Alta III',
+        fatMass: 20.5,
+        residualMass: 14.0,
+        leanMass: 46.7,
+        skinfoldsSum: 179,
+        density: 1.028,
+        waist: 72,
+        abdomen: 79
+      },
+      {
+        date: '18/12/2026',
+        weight: 66.9,
+        height: 157,
+        imc: 27.1,
+        rcq: 0.72,
+        cmb: 22.4,
+        fatPct: 27.8,
+        fatClass: 'Alta II',
+        fatMass: 18.6,
+        residualMass: 14.0,
+        leanMass: 48.3,
+        skinfoldsSum: 157,
+        density: 1.034,
+        waist: 73,
+        abdomen: 76
+      }
+    ];
+
+    const SKINFOLDS_DATA = [
+      { name: 'Tricipital', v1: 28, v2: 26, v3: 21 },
+      { name: 'Bicipital', v1: 19, v2: 20, v3: 19 },
+      { name: 'Abdominal', v1: 34, v2: 32, v3: 30 },
+      { name: 'Subescapular', v1: 25, v2: 23, v3: 19 },
+      { name: 'Axilar Média', v1: 28, v2: 23, v3: 21 },
+      { name: 'Coxa', v1: 24, v2: 24, v3: 22 },
+      { name: 'Torácica', v1: 23, v2: 20, v3: 17 },
+      { name: 'Suprailíaca', v1: 35, v2: 31, v3: 27 }
+    ];
+
+    const CIRCUMFERENCES_DATA = [
+      { name: 'Ombro', v1: 104, v2: 101, v3: 102 },
+      { name: 'Cintura', v1: 78, v2: 72, v3: 73 },
+      { name: 'Quadril', v1: 101, v2: 101, v3: 101 },
+      { name: 'Abdômen', v1: 81, v2: 79, v3: 76 },
+      { name: 'Braço Esq. Relaxado', v1: 31, v2: 29.5, v3: 29 },
+      { name: 'Braço Dir. Relaxado', v1: 30, v2: 30, v3: 30 },
+      { name: 'Antebraço Esq.', v1: 25, v2: 23, v3: 25 },
+      { name: 'Antebraço Dir.', v1: 25, v2: 24, v3: 24 },
+      { name: 'Coxa Medial Esq.', v1: 60, v2: 60, v3: 57 },
+      { name: 'Coxa Medial Dir.', v1: 59, v2: 59, v3: 57 },
+      { name: 'Panturrilha Esq.', v1: 38, v2: 37.5, v3: 38 },
+      { name: 'Panturrilha Dir.', v1: 38, v2: 37, v3: 38 }
+    ];
+
+    /* ==========================================================================
+       3. PERSISTÊNCIA LOCALSTORAGE (CHAVE: catarina_fit_v1)
+       ========================================================================== */
+    const STORAGE_KEY = 'catarina_fit_v1';
+
+    function getDefaultState() {
+      return {
+        settings: {
+          autoRest: true,
+          soundOn: true,
+          monthlyGoal: 20,
+          weeklyCardioGoal: 170
+        },
+        setsDone: {},         // { 'A1': [true, false, ...] }
+        cardioDone: {},       // { 'A': true, ... }
+        weeklyCardioMin: 0,
+        weights: {},          // Permanente: { 'A1': '30', 'B1a': '25' }
+        notes: {},            // Permanente: { 'A1': 'Banco 3' }
+        completedDates: [],   // ['2026-12-20', ...]
+        history: [],          // [{ id, dateIso, dateStr, workoutId, title, durationSec, setsDone, setsTotal }]
+        assessments: JSON.parse(JSON.stringify(DEFAULT_ASSESSMENTS))
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = getDefaultState();
+        return {
+          ...def,
+          ...parsed,
+          settings: { ...def.settings, ...(parsed.settings || {}) },
+          assessments: Array.isArray(parsed.assessments) && parsed.assessments.length ? parsed.assessments : def.assessments
+        };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Erro ao salvar na memória do celular.');
+      }
+    }
+
+    /* ==========================================================================
+       4. UTILITÁRIOS GERAIS
+       ========================================================================== */
+    let currentNav = 'inicio';       // 'inicio' | 'treinos' | 'saude'
+    let treinosTab = 'Protocolo';    // 'Protocolo' | 'Cardio' | 'Diretrizes' | 'Histórico'
+    let saudeTab = 'Resumo';         // 'Resumo' | 'Composição' | 'Dobras' | 'Medidas'
+    let insightSlide = 0;
+
+    function toIsoDate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getRecommendedWorkoutId() {
+      const dow = new Date().getDay(); // 0=Dom, 1=Seg, 2=Ter, 3=Qua, 4=Qui, 5=Sex, 6=Sáb
+      const map = { 1: 'A', 2: 'B', 3: 'M', 4: 'C', 5: 'D' };
+      return map[dow] || 'FDS';
+    }
+
+    function formatMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function formatHHMMSS(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const r = s % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+    }
+
+    function fmtNum(n, dec = 1) {
+      if (n === undefined || n === null || isNaN(n)) return '—';
+      return Number(n).toFixed(dec).replace('.', ',');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function playBeep() {
+      if (!state.settings.soundOn) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          [0, 0.22, 0.44].forEach((offset) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(840, now + offset);
+            gain.gain.setValueAtTime(0.001, now + offset);
+            gain.gain.exponentialRampToValueAtTime(0.18, now + offset + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.16);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + offset);
+            osc.stop(now + offset + 0.17);
+          });
+        }
+      } catch (e) {}
+      if (navigator.vibrate) {
+        try { navigator.vibrate([180, 90, 180]); } catch (e) {}
+      }
+    }
+
+    function getExSets(ex) {
+      const saved = state.setsDone[ex.id];
+      if (Array.isArray(saved) && saved.length === ex.sets) return saved;
+      return Array(ex.sets).fill(false);
+    }
+
+    function getWorkoutSetStats(w) {
+      let total = 0, done = 0;
+      w.exercises.forEach((ex) => {
+        total += ex.sets;
+        done += getExSets(ex).filter(Boolean).length;
+      });
+      return { total, done };
+    }
+
+    function getEquipmentSvg(type) {
+      const svgs = {
+        barbell: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M2 12h20"/><rect x="5" y="7" width="3" height="10" rx="1"/><rect x="16" y="7" width="3" height="10" rx="1"/><rect x="2" y="9" width="2" height="6" rx="0.5"/><rect x="20" y="9" width="2" height="6" rx="0.5"/></svg>`,
+        dumbbell: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 12h10"/><rect x="4" y="8" width="3" height="8" rx="1"/><rect x="17" y="8" width="3" height="8" rx="1"/></svg>`,
+        cable: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><path d="M12 7.5V15"/><path d="M8 18l4-3 4 3"/><path d="M6 18h12"/></svg>`,
+        legs: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v6l5 3v6"/><path d="M14 5v6l3 3v6"/><path d="M5 20h14"/></svg>`,
+        core: `<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="7" y="4" width="10" height="16" rx="3"/><path d="M7 9.5h10"/><path d="M7 14.5h10"/><path d="M12 4v16"/></svg>`
+      };
+      return svgs[type] || svgs.barbell;
+    }
+
+    /* ==========================================================================
+       5. MODAIS, MENU E BACKUP
+       ========================================================================== */
+    function openModal(html) {
+      const sheet = document.getElementById('modalSheet');
+      sheet.innerHTML = `<div class="sheet-handle"></div>${html}`;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    function openOptionsMenu() {
+      openModal(`
+        <h3 class="sheet-title">Opções e Backup</h3>
+        <p class="sheet-sub">Seus dados ficam salvos offline na memória do dispositivo.</p>
+        <div class="menu-list">
+          <button class="menu-item-btn" type="button" id="optAutoRest">
+            <span>Descanso automático ao marcar série</span>
+            <strong style="color:var(--pink)">${state.settings.autoRest ? 'Ligado' : 'Desligado'}</strong>
+          </button>
+          <button class="menu-item-btn" type="button" id="optSound">
+            <span>Som e vibração ao zerar descanso</span>
+            <strong style="color:var(--pink)">${state.settings.soundOn ? 'Ligado' : 'Desligado'}</strong>
+          </button>
+          <button class="menu-item-btn" type="button" id="optExport">
+            <span>⬇ Exportar Backup JSON</span>
+            <span style="color:var(--text-secondary)">Salvar</span>
+          </button>
+          <button class="menu-item-btn" type="button" id="optImport">
+            <span>⬆ Importar Backup JSON</span>
+            <span style="color:var(--text-secondary)">Restaurar</span>
+          </button>
+          <button class="menu-item-btn danger" type="button" id="optResetWeek">
+            <span>↺ Reiniciar Semana</span>
+            <span>Zerar</span>
+          </button>
+        </div>
+      `);
+
+      document.getElementById('optAutoRest').addEventListener('click', () => {
+        state.settings.autoRest = !state.settings.autoRest;
+        saveState();
+        openOptionsMenu();
+      });
+      document.getElementById('optSound').addEventListener('click', () => {
+        state.settings.soundOn = !state.settings.soundOn;
+        saveState();
+        openOptionsMenu();
+      });
+      document.getElementById('optExport').addEventListener('click', () => { exportBackup(); closeModal(); });
+      document.getElementById('optImport').addEventListener('click', () => { closeModal(); document.getElementById('importInput').click(); });
+      document.getElementById('optResetWeek').addEventListener('click', () => {
+        state.setsDone = {};
+        state.cardioDone = {};
+        state.weeklyCardioMin = 0;
+        saveState();
+        closeModal();
+        renderCurrentScreen();
+        showToast('Semana reiniciada! Cargas e avaliações mantidas.');
+      });
+    }
+
+    function openMonthlyCalendarModal() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = now.getMonth();
+      const monthName = now.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' });
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayIso = toIsoDate(now);
+
+      let cells = '';
+      for (let i = 0; i < firstDay; i++) cells += '<div></div>';
+      for (let d = 1; d <= daysInMonth; d++) {
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const done = state.completedDates.includes(iso);
+        const isToday = iso === todayIso;
+        cells += `
+          <div style="
+            height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+            font-size:13px;font-weight:700;
+            background:${done ? 'var(--pink)' : (isToday ? 'var(--surface-tint)' : 'var(--surface-soft)')};
+            color:${done ? '#FFFFFF' : (isToday ? 'var(--pink-dark)' : 'var(--text-primary)')};
+            border:${isToday && !done ? '1.5px solid var(--pink)' : '1px solid transparent'};
+          ">${d}</div>
+        `;
+      }
+
+      openModal(`
+        <h3 class="sheet-title" style="text-transform:capitalize;">${monthName}</h3>
+        <p class="sheet-sub">Dias em rosa indicam treinos concluídos.</p>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;margin-bottom:8px;font-size:11px;font-weight:800;color:var(--text-muted);">
+          <span>D</span><span>S</span><span>T</span><span>Q</span><span>Q</span><span>S</span><span>S</span>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;">${cells}</div>
+        <button class="btn-pink" style="margin-top:18px;" type="button" id="closeCalModal">Fechar</button>
+      `);
+      document.getElementById('closeCalModal').addEventListener('click', closeModal);
+    }
+
+    function exportBackup() {
+      try {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `catarina-fit-backup-${toIsoDate(new Date())}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON baixado com sucesso!');
+      } catch (e) {
+        showToast('Não foi possível exportar o backup.');
+      }
+    }
+
+    document.getElementById('importInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || typeof parsed !== 'object') throw new Error();
+          state = { ...getDefaultState(), ...parsed };
+          saveState();
+          renderCurrentScreen();
+          showToast('Backup restaurado com sucesso!');
+        } catch (err) {
+          showToast('Arquivo JSON inválido.');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    /* ==========================================================================
+       6. TELA INÍCIO
+       ========================================================================== */
+    function renderInicio() {
+      const today = new Date();
+      const startOfWeek = new Date(today);
+      startOfWeek.setDate(today.getDate() - today.getDay());
+      const letters = ['D', 'S', 'T', 'Q', 'Q', 'S', 'S'];
+      const todayIso = toIsoDate(today);
+
+      const weekColsHtml = letters.map((l, idx) => {
+        const d = new Date(startOfWeek);
+        d.setDate(startOfWeek.getDate() + idx);
+        const iso = toIsoDate(d);
+        const isToday = iso === todayIso;
+        const done = state.completedDates.includes(iso);
+        return `
+          <div class="day-col ${isToday ? 'is-today' : ''}">
+            <span class="day-letter">${isToday ? 'Hoje' : l}</span>
+            <span class="day-num">
+              ${done
+                ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`
+                : String(d.getDate()).padStart(2, '0')}
+            </span>
+          </div>
+        `;
+      }).join('');
+
+      const totalCompleted = state.history.length;
+      const weeksCount = totalCompleted > 0 ? Math.max(1, Math.ceil(totalCompleted / 5)) : 0;
+      const goal = state.settings.monthlyGoal || 20;
+      const goalPct = Math.min(100, Math.round((totalCompleted / goal) * 100));
+
+      const recId = getRecommendedWorkoutId();
+      const recW = WORKOUTS[recId];
+
+      const cardioDone = state.weeklyCardioMin || 0;
+      const cardioGoal = state.settings.weeklyCardioGoal || 170;
+      const cardioPct = Math.min(100, Math.round((cardioDone / cardioGoal) * 100));
+      const cardioLeft = Math.max(0, cardioGoal - cardioDone);
+
+      const firstAs = state.assessments[0];
+      const latestAs = state.assessments[state.assessments.length - 1];
+      const fatDiff = latestAs.fatPct - firstAs.fatPct;
+      const leanDiff = latestAs.leanMass - firstAs.leanMass;
+
+      const main = document.getElementById('mainView');
+      main.innerHTML = `
+        <header class="hero-header">
+          <div class="top-bar">
+            <div class="brand-logo" aria-label="catarina fit">
+              <span class="brand-name">
+                catarina
+                <svg class="brand-smile" viewBox="0 0 80 10" fill="none" preserveAspectRatio="none">
+                  <path d="M5 2 Q40 11 75 2" stroke="#FFE4E8" stroke-width="2.8" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="brand-fit">fit</span>
+            </div>
+            <div class="top-actions">
+              <button class="circle-hero-btn" type="button" id="homeMenuBtn" aria-label="Opções">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="screen-body">
+          <!-- STREAK SEMANAL -->
+          <section class="streak-card">
+            <div class="streak-count">
+              <div class="streak-top">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="#f85a69"><path d="M12 2c.5 3.5-2.5 5.5-2.5 9 0 1.9 1.3 3.5 3 3.5 2.2 0 3.5-2 3.5-4.5 0-1.2-.4-2.5-1-3.5 2.8 1.6 4.5 4.6 4.5 7.8 0 4.3-3.4 7.7-7.5 7.7S4.5 18.6 4.5 14.3C4.5 9.6 8 5.2 12 2z"/></svg>
+                <span class="tabular">${weeksCount}</span>
+              </div>
+              <span class="streak-label">Semanas</span>
+            </div>
+            <div class="week-strip">${weekColsHtml}</div>
+          </section>
+
+          <!-- MEU TREINO DE HOJE -->
+          <div class="section-header">
+            <h2 class="section-title">Meu treino de hoje</h2>
+            <button class="section-link" type="button" id="goTreinosBtn">Ver todos ›</button>
+          </div>
+
+          <button class="workout-card recommended" type="button" data-open-workout="${recW.id}">
+            <div class="letter-badge ${recW.badgeType === 'meta' ? 'meta' : (recW.badgeType === 'fds' ? 'fds' : '')}">${recW.letter}</div>
+            <div class="workout-card-body">
+              <span class="rec-tag">Recomendado · ${recW.shortDay}</span>
+              <h3 class="workout-card-title">${recW.title}</h3>
+              <div class="workout-card-meta">
+                <span>${recW.summaryMeta}</span>
+              </div>
+            </div>
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+
+          <div class="goal-progress-row">
+            <span class="goal-progress-text tabular"><strong>${totalCompleted} de ${goal}</strong> Treinos</span>
+            <div class="thin-bar-track">
+              <div class="thin-bar-fill" style="width:${goalPct}%"></div>
+            </div>
+          </div>
+
+          <!-- META DE CARDIO SEMANAL -->
+          <div class="section-header">
+            <h2 class="section-title">Meta de Cardio Semanal</h2>
+          </div>
+
+          <section class="card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+              <div>
+                <span style="font-size:16px;font-weight:800;color:var(--pink);" class="tabular">${cardioDone} min</span>
+                <span style="font-size:12.5px;color:var(--text-secondary);"> / 170 min (2h50)</span>
+              </div>
+              <span style="font-size:12px;font-weight:700;color:${cardioLeft === 0 ? 'var(--green)' : 'var(--text-secondary)'};">
+                ${cardioLeft === 0 ? '✓ Meta batida!' : `Faltam ${cardioLeft} min`}
+              </span>
+            </div>
+            <div class="thin-bar-track" style="height:9px;margin-bottom:14px;">
+              <div class="thin-bar-fill" style="width:${cardioPct}%"></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <button class="btn-soft-pill" style="flex:1;" type="button" data-cardio-delta="20">+20 min (HIIT)</button>
+              <button class="btn-soft-pill" style="flex:1;" type="button" data-cardio-delta="45">+45 min (Bike/Ar Livre)</button>
+              <button class="btn-soft-pill" type="button" data-cardio-delta="-10">-10 min</button>
+            </div>
+          </section>
+
+          <!-- MINI RESUMO DE SAÚDE -->
+          <div class="section-header">
+            <h2 class="section-title">Última Avaliação • ${latestAs.date}</h2>
+            <button class="section-link" type="button" id="goSaudeBtn">Ver evolução ›</button>
+          </div>
+
+          <section class="card" style="padding:14px;">
+            <div class="health-mini-grid" style="margin-top:0;">
+              <div class="health-mini-box">
+                <div class="health-mini-label">Peso</div>
+                <div class="health-mini-val tabular">${fmtNum(latestAs.weight)} kg</div>
+                <div class="health-mini-delta" style="color:var(--green);">${fmtNum(latestAs.weight - firstAs.weight)} kg</div>
+              </div>
+              <div class="health-mini-box">
+                <div class="health-mini-label">Gordura</div>
+                <div class="health-mini-val tabular">${fmtNum(latestAs.fatPct)}%</div>
+                <div class="health-mini-delta" style="color:var(--pink);">${fmtNum(fatDiff)}%</div>
+              </div>
+              <div class="health-mini-box">
+                <div class="health-mini-label">Massa Livre</div>
+                <div class="health-mini-val tabular">${fmtNum(latestAs.leanMass)} kg</div>
+                <div class="health-mini-delta" style="color:var(--green);">${leanDiff >= 0 ? '+' : ''}${fmtNum(leanDiff)} kg</div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+
+      document.getElementById('homeMenuBtn').addEventListener('click', openOptionsMenu);
+      document.getElementById('goTreinosBtn').addEventListener('click', () => switchNav('treinos'));
+      document.getElementById('goSaudeBtn').addEventListener('click', () => switchNav('saude'));
+
+      main.querySelector('[data-open-workout]').addEventListener('click', (e) => {
+        openWorkoutExecution(e.currentTarget.dataset.openWorkout);
+      });
+
+      main.querySelectorAll('[data-cardio-delta]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const delta = parseInt(btn.dataset.cardioDelta, 10);
+          state.weeklyCardioMin = Math.max(0, (state.weeklyCardioMin || 0) + delta);
+          saveState();
+          renderInicio();
+          showToast(delta > 0 ? `+${delta} min adicionados ao cardio!` : `${delta} min ajustados.`);
+        });
+      });
+    }
+
+    /* ==========================================================================
+       7. TELA TREINOS
+       ========================================================================== */
+    function renderTreinos() {
+      const recId = getRecommendedWorkoutId();
+      const tabs = ['Protocolo', 'Cardio', 'Diretrizes', 'Histórico'];
+      let bodyHtml = '';
+
+      if (treinosTab === 'Protocolo') {
+        const order = ['A', 'B', 'M', 'C', 'D', 'FDS'];
+        bodyHtml = `
+          <p class="intro-copy">Recomposição Corporal (Alta Intensidade) — Técnicas avançadas e intervalos de 45–60s.</p>
+          ${order.map((id) => {
+            const w = WORKOUTS[id];
+            const isRec = id === recId;
+            const stats = getWorkoutSetStats(w);
+            return `
+              <button class="workout-card ${isRec ? 'recommended' : ''}" type="button" data-open-workout="${w.id}">
+                <div class="letter-badge ${w.badgeType === 'meta' ? 'meta' : (w.badgeType === 'fds' ? 'fds' : '')}">${w.letter}</div>
+                <div class="workout-card-body">
+                  ${isRec ? '<span class="rec-tag">Recomendado</span>' : ''}
+                  <h3 class="workout-card-title">${w.title}</h3>
+                  <div class="workout-card-meta">
+                    <span>${w.shortDay}</span>
+                    <span>·</span>
+                    <span>${w.summaryMeta}</span>
+                    ${stats.done > 0 ? `<span class="mini-progress-tag">· ${stats.done}/${stats.total} séries</span>` : ''}
+                  </div>
+                </div>
+                <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            `;
+          }).join('')}
+        `;
+      } else if (treinosTab === 'Cardio') {
+        const items = [
+          { id: 'A', label: 'Segunda (Treino A)', desc: 'HIIT Bicicleta — 20 min (1 min forte / 1 min leve)', min: 20 },
+          { id: 'B', label: 'Terça (Treino B)', desc: 'HIIT Esteira — 20 min (1 min corrida / 1 min caminhada)', min: 20 },
+          { id: 'M', label: 'Quarta (Metabólico)', desc: 'Bike Simulação com Carga — 45 min (3 min pesado / 2 min rápido)', min: 45 },
+          { id: 'C', label: 'Quinta (Treino C)', desc: 'HIIT Simulador de Escada — 20 min (1 min forte / 1 min leve)', min: 20 },
+          { id: 'D', label: 'Sexta (Treino D)', desc: 'HIIT Bicicleta — 20 min (1 min forte / 1 min leve)', min: 20 },
+          { id: 'FDS', label: 'Sábado (Ar Livre)', desc: 'Cardio Longo — 45 a 60 min (Caminhada em São Luís)', min: 50 }
+        ];
+        bodyHtml = `
+          <div class="card" style="margin-bottom:14px;">
+            <div style="font-size:13px;font-weight:700;color:var(--text-secondary);">Progresso Semanal de Cardio</div>
+            <div style="font-size:20px;font-weight:800;color:var(--pink);margin:4px 0 10px 0;" class="tabular">${state.weeklyCardioMin} / 170 min</div>
+            <div class="thin-bar-track" style="height:8px;">
+              <div class="thin-bar-fill" style="width:${Math.min(100, Math.round((state.weeklyCardioMin / 170) * 100))}%"></div>
+            </div>
+          </div>
+          ${items.map((c) => {
+            const done = Boolean(state.cardioDone[c.id]);
+            return `
+              <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+                <div>
+                  <div style="font-size:14px;font-weight:800;">${c.label}</div>
+                  <div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">${c.desc}</div>
+                </div>
+                <button class="ex-checkbox ${done ? 'checked' : ''}" type="button" data-cardio-check="${c.id}" data-cardio-min="${c.min}">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+              </div>
+            `;
+          }).join('')}
+        `;
+      } else if (treinosTab === 'Diretrizes') {
+        bodyHtml = `
+          <div class="card">
+            <h3 style="margin:0 0 5px 0;font-size:15px;color:var(--pink);">Intervalos de 45 a 60 segundos</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">Mantenha descansos curtos para sustentar o estresse metabólico e intensificar a recomposição corporal.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 5px 0;font-size:15px;color:var(--violet);">Bi-set</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">Execute os dois exercícios agrupados em sequência, sem descanso entre eles. Descanse apenas ao finalizar o par.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 5px 0;font-size:15px;color:var(--pink-dark);">Drop-set</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">Na última série, após atingir a falha técnica, reduza a carga em 20–30% imediatamente e faça mais repetições até a falha.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 5px 0;font-size:15px;color:#B45309;">Isometria, Cadência 3s e Rest-Pause</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-secondary);"><strong>Isometria:</strong> segure 2–3s no pico de contração. <strong>Cadência 3s:</strong> controle a descida em 3 segundos. <strong>Rest-Pause:</strong> na última série vá até a falha, pause 10s e faça o máximo de reps extras.</p>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 5px 0;font-size:15px;color:var(--green);">Alinhamento Nutricional</h3>
+            <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">Mantenha o plano alimentar da OpenLife Clinic alinhado ao alto gasto energético deste protocolo para preservar o ganho de massa livre de gordura.</p>
+          </div>
+        `;
+      } else {
+        bodyHtml = state.history.length ? `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <span style="font-size:13px;font-weight:600;color:var(--text-secondary);">${state.history.length} treinos registrados</span>
+            <button class="btn-soft-pill" style="height:32px;" type="button" id="expHistBtn">⬇ Exportar JSON</button>
+          </div>
+          ${state.history.map((h) => `
+            <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="letter-badge" style="width:38px;height:38px;min-width:38px;font-size:14px;">${escapeHtml(h.workoutId)}</div>
+                <div>
+                  <div style="font-size:14px;font-weight:700;">${escapeHtml(h.title)}</div>
+                  <div style="font-size:12px;color:var(--text-secondary);">${escapeHtml(h.dateStr)} · ${formatHHMMSS(h.durationSec || 0)}</div>
+                </div>
+              </div>
+              <span style="font-size:12px;font-weight:800;color:var(--pink);">${h.setsDone}/${h.setsTotal}</span>
+            </div>
+          `).join('')}
+        ` : `
+          <div class="card" style="text-align:center;padding:28px 16px;">
+            <p style="margin:0;font-size:13.5px;color:var(--text-secondary);">Nenhum treino finalizado ainda. Abra um treino e toque em <strong>Finalizar treino</strong> ao terminar.</p>
+          </div>
+        `;
+      }
+
+      const main = document.getElementById('mainView');
+      main.innerHTML = `
+        <header class="hero-header" style="padding-bottom:10px;">
+          <div class="top-bar">
+            <h1 class="page-title">Treinos</h1>
+            <div class="top-actions">
+              <button class="pill-hero-btn" type="button" id="openCalBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>Calendário</span>
+              </button>
+              <button class="circle-hero-btn" type="button" id="treinosMenuBtn" aria-label="Opções">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="sub-tabs">
+            ${tabs.map((t) => `<button class="sub-tab-btn ${treinosTab === t ? 'active' : ''}" type="button" data-subtab="${t}">${t}</button>`).join('')}
+          </div>
+        </header>
+        <div class="screen-body">${bodyHtml}</div>
+      `;
+
+      document.getElementById('openCalBtn').addEventListener('click', openMonthlyCalendarModal);
+      document.getElementById('treinosMenuBtn').addEventListener('click', openOptionsMenu);
+      main.querySelectorAll('[data-subtab]').forEach((btn) => {
+        btn.addEventListener('click', () => { treinosTab = btn.dataset.subtab; renderTreinos(); });
+      });
+      main.querySelectorAll('[data-open-workout]').forEach((btn) => {
+        btn.addEventListener('click', () => openWorkoutExecution(btn.dataset.openWorkout));
+      });
+      main.querySelectorAll('[data-cardio-check]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.cardioCheck;
+          const min = parseInt(btn.dataset.cardioMin, 10);
+          const next = !state.cardioDone[id];
+          state.cardioDone[id] = next;
+          state.weeklyCardioMin = Math.max(0, (state.weeklyCardioMin || 0) + (next ? min : -min));
+          saveState();
+          renderTreinos();
+        });
+      });
+      const expBtn = document.getElementById('expHistBtn');
+      if (expBtn) expBtn.addEventListener('click', exportBackup);
+    }
+
+    /* ==========================================================================
+       8. TELA DE EXECUÇÃO DO TREINO (COM SUPORTE A BI-SET)
+       ========================================================================== */
+    const execState = {
+      workoutId: null,
+      sessionSec: 0,
+      sessionRunning: false,
+      sessionInterval: null,
+      restExId: null,
+      restRemaining: 0,
+      restTotal: 0,
+      restInterval: null
+    };
+
+    function stopSessionTimer() {
+      execState.sessionRunning = false;
+      clearInterval(execState.sessionInterval);
+    }
+
+    function startSessionTimer() {
+      if (execState.sessionRunning) return;
+      execState.sessionRunning = true;
+      clearInterval(execState.sessionInterval);
+      execState.sessionInterval = setInterval(() => {
+        execState.sessionSec += 1;
+        const el = document.getElementById('execSessionClock');
+        if (el) {
+          el.textContent = formatHHMMSS(execState.sessionSec);
+          el.classList.add('running');
+        }
+      }, 1000);
+    }
+
+    function stopRestTimer() {
+      clearInterval(execState.restInterval);
+      execState.restExId = null;
+      execState.restRemaining = 0;
+      execState.restTotal = 0;
+    }
+
+    function startRestTimer(ex) {
+      clearInterval(execState.restInterval);
+      execState.restExId = ex.id;
+      execState.restTotal = ex.restSec;
+      execState.restRemaining = ex.restSec;
+      renderExecution();
+
+      execState.restInterval = setInterval(() => {
+        execState.restRemaining -= 1;
+        if (execState.restRemaining <= 0) {
+          const finishedId = execState.restExId;
+          stopRestTimer();
+          playBeep();
+          renderExecution();
+          const card = document.querySelector(`[data-ex-card="${finishedId}"]`);
+          if (card) {
+            card.classList.add('rest-done-flash');
+            setTimeout(() => card.classList.remove('rest-done-flash'), 1800);
+          }
+          showToast('⏱ Descanso concluído! Próxima série.');
+        } else {
+          renderExecution();
+        }
+      }, 1000);
+    }
+
+    function openWorkoutExecution(workoutId) {
+      execState.workoutId = workoutId;
+      execState.sessionSec = 0;
+      stopSessionTimer();
+      stopRestTimer();
+      const overlay = document.getElementById('execOverlay');
+      overlay.classList.add('open');
+      overlay.setAttribute('aria-hidden', 'false');
+      renderExecution();
+    }
+
+    function closeWorkoutExecution() {
+      stopSessionTimer();
+      stopRestTimer();
+      const overlay = document.getElementById('execOverlay');
+      overlay.classList.remove('open');
+      overlay.setAttribute('aria-hidden', 'true');
+      renderCurrentScreen();
+    }
+
+    function openEditWeightModal(itemKey, title, subtitle) {
+      const currentW = state.weights[itemKey] || '';
+      const currentNote = state.notes[itemKey] || '';
+      openModal(`
+        <h3 class="sheet-title">${escapeHtml(title)}</h3>
+        <p class="sheet-sub">${escapeHtml(subtitle)}</p>
+        <div class="field-group">
+          <label class="field-label" for="editWeightInput">Carga atual (kg)</label>
+          <div class="weight-stepper">
+            <button class="weight-step-btn" type="button" id="wMinusBtn">-2.5</button>
+            <input id="editWeightInput" class="field-input tabular" type="text" inputmode="decimal" placeholder="Ex: 20" value="${escapeHtml(currentW)}">
+            <button class="weight-step-btn" type="button" id="wPlusBtn">+2.5</button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="editNoteInput">Anotações técnicas</label>
+          <textarea id="editNoteInput" class="field-textarea" rows="3" placeholder="Ex: Banco furo 3, elástico médio...">${escapeHtml(currentNote)}</textarea>
+        </div>
+        <button class="btn-pink" type="button" id="saveExEditBtn">Salvar alterações</button>
+      `);
+
+      const wInput = document.getElementById('editWeightInput');
+      const adjust = (delta) => {
+        const val = parseFloat(String(wInput.value).replace(',', '.')) || 0;
+        wInput.value = String(Math.max(0, Math.round((val + delta) * 10) / 10));
+      };
+      document.getElementById('wMinusBtn').addEventListener('click', () => adjust(-2.5));
+      document.getElementById('wPlusBtn').addEventListener('click', () => adjust(2.5));
+      document.getElementById('saveExEditBtn').addEventListener('click', () => {
+        state.weights[itemKey] = wInput.value.trim();
+        state.notes[itemKey] = document.getElementById('editNoteInput').value.trim();
+        saveState();
+        closeModal();
+        renderExecution();
+        showToast('Carga e anotação salvas!');
+      });
+    }
+
+    function renderCardioBlock(w) {
+      if (!w.cardio) return '';
+      const done = Boolean(state.cardioDone[w.id]);
+      return `
+        <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;border-left:4px solid var(--amber);">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#B45309;text-transform:uppercase;letter-spacing:0.04em;">Cardio · +${w.cardio.minutes} min</div>
+            <div style="font-size:14.5px;font-weight:800;margin-top:2px;">${escapeHtml(w.cardio.title)}</div>
+            <div style="font-size:12.5px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(w.cardio.desc)}</div>
+          </div>
+          <button class="ex-checkbox ${done ? 'checked' : ''}" type="button" id="execCardioCheck">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderExecution() {
+      const w = WORKOUTS[execState.workoutId];
+      if (!w) return;
+      const overlay = document.getElementById('execOverlay');
+      const stats = getWorkoutSetStats(w);
+      const dayPct = stats.total > 0 ? Math.round((stats.done / stats.total) * 100) : (state.cardioDone[w.id] ? 100 : 0);
+
+      const exercisesHtml = w.exercises.map((ex) => {
+        const setsArr = getExSets(ex);
+        const allDone = setsArr.every(Boolean);
+        const isRestingHere = execState.restExId === ex.id;
+        const clockText = isRestingHere ? formatMMSS(execState.restRemaining) : formatMMSS(ex.restSec);
+        const restProgressPct = isRestingHere && execState.restTotal > 0
+          ? Math.round(((execState.restTotal - execState.restRemaining) / execState.restTotal) * 100)
+          : 0;
+
+        let stepperHtml = '';
+        for (let i = 0; i < ex.sets; i++) {
+          const sDone = setsArr[i];
+          stepperHtml += `
+            <button class="step-node ${sDone ? 'done' : ''}" type="button" data-step-ex="${ex.id}" data-step-idx="${i}">
+              ${sDone
+                ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>`
+                : (i + 1)}
+            </button>
+          `;
+          if (i < ex.sets - 1) {
+            let fillW = 0;
+            if (setsArr[i] && setsArr[i + 1]) fillW = 100;
+            else if (setsArr[i] && !setsArr[i + 1]) fillW = isRestingHere ? Math.max(18, restProgressPct) : 100;
+            stepperHtml += `<div class="step-connector"><div class="step-connector-fill" style="width:${fillW}%"></div></div>`;
+          }
+        }
+
+        // Card especial BI-SET
+        if (ex.biset) {
+          const subRows = ex.biset.map((sub, idx) => {
+            const wVal = state.weights[sub.subId];
+            const nVal = state.notes[sub.subId];
+            return `
+              <div class="ex-card-top" style="${idx > 0 ? 'padding-top:4px;' : ''}">
+                ${idx === 0 ? `
+                  <button class="ex-checkbox ${allDone ? 'checked' : ''}" type="button" data-check-all="${ex.id}" aria-label="Concluir Bi-set">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>
+                  </button>
+                ` : '<div style="width:24px;min-width:24px;"></div>'}
+                <div class="ex-thumb">
+                  <span class="ex-num-badge">${ex.num}${idx === 0 ? 'A' : 'B'}</span>
+                  ${getEquipmentSvg(sub.icon)}
+                </div>
+                <button class="ex-main-click" type="button" data-edit-key="${sub.subId}" data-edit-title="${escapeHtml(sub.name)}" data-edit-sub="${ex.sets}x ${escapeHtml(sub.reps)} (Bi-set)">
+                  <div style="min-width:0;">
+                    <h3 class="ex-name">${escapeHtml(sub.name)}</h3>
+                    <div class="ex-meta-line">${ex.sets}x ${escapeHtml(sub.reps)} | <strong>${wVal ? escapeHtml(wVal) + ' kg' : 'Definir carga'}</strong></div>
+                    ${nVal ? `<span class="ex-note-pill">📝 ${escapeHtml(nVal.slice(0, 26))}${nVal.length > 26 ? '…' : ''}</span>` : ''}
+                  </div>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            `;
+          }).join('');
+
+          return `
+            <article class="ex-card ${allDone ? 'is-complete' : ''}" data-ex-card="${ex.id}">
+              <div class="biset-banner">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                <span>Bi-set — ${escapeHtml(ex.obs)}</span>
+              </div>
+              ${subRows}
+              <hr class="ex-divider">
+              <div class="ex-rest-section">
+                <div class="ex-rest-row">
+                  <div class="ex-rest-left">
+                    <span class="ex-rest-clock tabular ${isRestingHere ? 'active' : ''}">${clockText}</span>
+                    <span class="ex-rest-label">(Descanso após o par)</span>
+                  </div>
+                  <div class="ex-rest-controls">
+                    ${isRestingHere ? `<button class="mini-adjust-btn" type="button" data-rest-adj="-15">-15s</button><button class="mini-adjust-btn" type="button" data-rest-adj="15">+15s</button>` : ''}
+                    <button class="rest-icon-btn ${state.settings.soundOn ? 'active' : ''}" type="button" data-toggle-sound><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                    <button class="rest-icon-btn ${isRestingHere ? 'active' : ''}" type="button" data-rest-toggle="${ex.id}">${isRestingHere ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>` : `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`}</button>
+                  </div>
+                </div>
+                <div class="stepper-row">${stepperHtml}</div>
+              </div>
+            </article>
+          `;
+        }
+
+        // Card de exercício normal
+        const wVal = state.weights[ex.id];
+        const nVal = state.notes[ex.id];
+        return `
+          <article class="ex-card ${allDone ? 'is-complete' : ''}" data-ex-card="${ex.id}">
+            <div class="ex-card-top">
+              <button class="ex-checkbox ${allDone ? 'checked' : ''}" type="button" data-check-all="${ex.id}" aria-label="Concluir exercício">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><polyline points="20 6 9 17 4 12"/></svg>
+              </button>
+              <div class="ex-thumb">
+                <span class="ex-num-badge">${ex.num}</span>
+                ${getEquipmentSvg(ex.icon)}
+              </div>
+              <button class="ex-main-click" type="button" data-edit-key="${ex.id}" data-edit-title="${escapeHtml(ex.name)}" data-edit-sub="${ex.sets}x ${escapeHtml(ex.reps)} · Descanso ${ex.restSec}s">
+                <div style="min-width:0;">
+                  ${ex.tag ? `<span class="tech-badge ${ex.tagClass || 'drop'}">${escapeHtml(ex.tag)}</span>` : ''}
+                  <h3 class="ex-name">${escapeHtml(ex.name)}</h3>
+                  <div class="ex-meta-line">${ex.sets}x ${escapeHtml(ex.reps)} | <strong>${wVal ? escapeHtml(wVal) + ' kg' : 'Definir carga'}</strong></div>
+                  ${ex.obs ? `<div class="ex-obs">${escapeHtml(ex.obs)}</div>` : ''}
+                  ${nVal ? `<span class="ex-note-pill">📝 ${escapeHtml(nVal.slice(0, 26))}${nVal.length > 26 ? '…' : ''}</span>` : ''}
+                </div>
+                <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+              </button>
+            </div>
+            <hr class="ex-divider">
+            <div class="ex-rest-section">
+              <div class="ex-rest-row">
+                <div class="ex-rest-left">
+                  <span class="ex-rest-clock tabular ${isRestingHere ? 'active' : ''}">${clockText}</span>
+                  <span class="ex-rest-label">(Descanso entre séries)</span>
+                </div>
+                <div class="ex-rest-controls">
+                  ${isRestingHere ? `<button class="mini-adjust-btn" type="button" data-rest-adj="-15">-15s</button><button class="mini-adjust-btn" type="button" data-rest-adj="15">+15s</button>` : ''}
+                  <button class="rest-icon-btn ${state.settings.soundOn ? 'active' : ''}" type="button" data-toggle-sound><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg></button>
+                  <button class="rest-icon-btn ${isRestingHere ? 'active' : ''}" type="button" data-rest-toggle="${ex.id}">${isRestingHere ? `<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>` : `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>`}</button>
+                </div>
+              </div>
+              <div class="stepper-row">${stepperHtml}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      overlay.innerHTML = `
+        <header class="exec-header">
+          <button class="circle-hero-btn" type="button" id="execBackBtn" aria-label="Voltar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </button>
+          <button id="execSessionClock" class="exec-timer-btn tabular ${execState.sessionRunning ? 'running' : ''}" type="button">
+            ${formatHHMMSS(execState.sessionSec)}
+          </button>
+          <div class="top-actions">
+            <button class="circle-hero-btn" type="button" id="execAutoBtn" aria-label="Auto-timer" style="${state.settings.autoRest ? 'background:#FFFFFF;color:var(--pink-dark);' : ''}">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg>
+            </button>
+            <button class="circle-hero-btn" type="button" id="execResetDayBtn" aria-label="Reiniciar dia">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="exec-scroll">
+          <h1 class="exec-title">${w.title}</h1>
+          <p class="exec-subtitle">Treino ${w.letter} · ${w.dayName}</p>
+          <div class="thin-bar-track" style="height:8px;margin-bottom:16px;">
+            <div class="thin-bar-fill" style="width:${dayPct}%"></div>
+          </div>
+
+          ${w.cardio && w.cardio.position === 'top' ? renderCardioBlock(w) : ''}
+          ${exercisesHtml}
+          ${w.cardio && w.cardio.position === 'bottom' ? renderCardioBlock(w) : ''}
+          ${w.sundayInfo ? `
+            <div class="card" style="background:var(--green-soft);border-color:#A7F3D0;color:#065F46;">
+              <div style="font-size:13px;font-weight:800;margin-bottom:4px;">🌿 Recuperação Passiva</div>
+              <div style="font-size:13.5px;">${escapeHtml(w.sundayInfo)}</div>
+            </div>
+          ` : ''}
+        </div>
+
+        <div class="exec-footer">
+          <button class="btn-pink rect" type="button" id="finishWorkoutBtn">Finalizar treino</button>
+        </div>
+      `;
+
+      // Bindings
+      document.getElementById('execBackBtn').addEventListener('click', closeWorkoutExecution);
+      document.getElementById('execSessionClock').addEventListener('click', () => {
+        if (execState.sessionRunning) stopSessionTimer(); else startSessionTimer();
+        renderExecution();
+      });
+      document.getElementById('execAutoBtn').addEventListener('click', () => {
+        state.settings.autoRest = !state.settings.autoRest;
+        saveState();
+        renderExecution();
+        showToast(state.settings.autoRest ? 'Auto-timer ativado' : 'Auto-timer desativado');
+      });
+      document.getElementById('execResetDayBtn').addEventListener('click', () => {
+        w.exercises.forEach((ex) => { delete state.setsDone[ex.id]; });
+        saveState();
+        stopRestTimer();
+        renderExecution();
+        showToast('Marcações do dia reiniciadas.');
+      });
+
+      overlay.querySelectorAll('[data-check-all]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ex = w.exercises.find((e) => e.id === btn.dataset.checkAll);
+          if (!ex) return;
+          const allDone = getExSets(ex).every(Boolean);
+          state.setsDone[ex.id] = Array(ex.sets).fill(!allDone);
+          if (!allDone && !execState.sessionRunning) startSessionTimer();
+          saveState();
+          renderExecution();
+        });
+      });
+
+      overlay.querySelectorAll('[data-edit-key]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openEditWeightModal(btn.dataset.editKey, btn.dataset.editTitle, btn.dataset.editSub);
+        });
+      });
+
+      overlay.querySelectorAll('[data-step-ex]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ex = w.exercises.find((e) => e.id === btn.dataset.stepEx);
+          if (!ex) return;
+          const idx = parseInt(btn.dataset.stepIdx, 10);
+          const arr = getExSets(ex).slice();
+          const willBeDone = !arr[idx];
+          arr[idx] = willBeDone;
+          state.setsDone[ex.id] = arr;
+          saveState();
+          if (willBeDone) {
+            if (!execState.sessionRunning) startSessionTimer();
+            if (state.settings.autoRest) { startRestTimer(ex); return; }
+          }
+          renderExecution();
+        });
+      });
+
+      overlay.querySelectorAll('[data-rest-toggle]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const ex = w.exercises.find((e) => e.id === btn.dataset.restToggle);
+          if (!ex) return;
+          if (execState.restExId === ex.id) { stopRestTimer(); renderExecution(); }
+          else startRestTimer(ex);
+        });
+      });
+
+      overlay.querySelectorAll('[data-rest-adj]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const delta = parseInt(btn.dataset.restAdj, 10);
+          execState.restRemaining = Math.max(5, execState.restRemaining + delta);
+          if (execState.restRemaining > execState.restTotal) execState.restTotal = execState.restRemaining;
+          renderExecution();
+        });
+      });
+
+      overlay.querySelectorAll('[data-toggle-sound]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.settings.soundOn = !state.settings.soundOn;
+          saveState();
+          renderExecution();
+          showToast(state.settings.soundOn ? 'Som ativado' : 'Som silenciado');
+        });
+      });
+
+      const cardioCheck = document.getElementById('execCardioCheck');
+      if (cardioCheck && w.cardio) {
+        cardioCheck.addEventListener('click', () => {
+          const next = !state.cardioDone[w.id];
+          state.cardioDone[w.id] = next;
+          state.weeklyCardioMin = Math.max(0, (state.weeklyCardioMin || 0) + (next ? w.cardio.minutes : -w.cardio.minutes));
+          saveState();
+          renderExecution();
+        });
+      }
+
+      document.getElementById('finishWorkoutBtn').addEventListener('click', () => {
+        const now = new Date();
+        const iso = toIsoDate(now);
+        const dateStr = now.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
+        state.history.unshift({
+          id: Date.now(),
+          dateIso: iso,
+          dateStr,
+          workoutId: w.id,
+          title: w.title,
+          durationSec: execState.sessionSec,
+          setsDone: stats.done,
+          setsTotal: stats.total
+        });
+        if (!state.completedDates.includes(iso)) state.completedDates.push(iso);
+        w.exercises.forEach((ex) => { delete state.setsDone[ex.id]; });
+        saveState();
+
+        const durCopy = formatHHMMSS(execState.sessionSec);
+        closeWorkoutExecution();
+
+        openModal(`
+          <div style="text-align:center;padding:6px 0;">
+            <div style="font-size:42px;margin-bottom:6px;">🎉</div>
+            <h3 class="sheet-title">Treino ${w.letter} concluído!</h3>
+            <p class="sheet-sub">${w.title}</p>
+            <div class="card" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px;background:var(--surface-soft);">
+              <div>
+                <div style="font-size:11.5px;color:var(--text-secondary);">Duração</div>
+                <div class="tabular" style="font-size:18px;font-weight:800;color:var(--pink);">${durCopy}</div>
+              </div>
+              <div>
+                <div style="font-size:11.5px;color:var(--text-secondary);">Séries feitas</div>
+                <div class="tabular" style="font-size:18px;font-weight:800;color:var(--green);">${stats.done}/${stats.total}</div>
+              </div>
+            </div>
+            <button class="btn-pink" type="button" id="closeCongratsBtn">Continuar</button>
+          </div>
+        `);
+        document.getElementById('closeCongratsBtn').addEventListener('click', closeModal);
+      });
+    }
+
+    /* ==========================================================================
+       9. TELA SAÚDE (OPENLIFE CLINIC + ANÉIS + GRÁFICO + TABELAS)
+       ========================================================================== */
+    function buildRingSvg(pct, color, valueText, deltaText) {
+      const r = 34;
+      const circ = 2 * Math.PI * r;
+      const clamped = Math.max(0, Math.min(100, pct));
+      const offset = circ - (clamped / 100) * circ;
+      return `
+        <div class="ring-svg-wrap">
+          <svg width="84" height="84" viewBox="0 0 84 84" style="transform:rotate(-90deg);">
+            <circle cx="42" cy="42" r="${r}" fill="none" stroke="#FCE4E8" stroke-width="7"/>
+            <circle cx="42" cy="42" r="${r}" fill="none" stroke="${color}" stroke-width="7" stroke-linecap="round"
+              stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"/>
+          </svg>
+          <div class="ring-center">
+            <span class="ring-val tabular">${valueText}</span>
+            <span class="ring-delta tabular" style="color:${color};">${deltaText}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function openNewAssessmentModal() {
+      const latest = state.assessments[state.assessments.length - 1];
+      const todayStr = new Date().toLocaleDateString('pt-BR');
+      openModal(`
+        <h3 class="sheet-title">Registrar nova avaliação</h3>
+        <p class="sheet-sub">Os gráficos e cartões serão atualizados automaticamente.</p>
+        <div class="field-group">
+          <label class="field-label" for="naDate">Data</label>
+          <input id="naDate" class="field-input" type="text" value="${todayStr}">
+        </div>
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label" for="naWeight">Peso (kg)</label>
+            <input id="naWeight" class="field-input tabular" type="number" step="0.1" value="${latest.weight}">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="naFat">% Gordura</label>
+            <input id="naFat" class="field-input tabular" type="number" step="0.1" value="${latest.fatPct}">
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label" for="naLean">Massa Livre (kg)</label>
+            <input id="naLean" class="field-input tabular" type="number" step="0.1" value="${latest.leanMass}">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="naImc">IMC</label>
+            <input id="naImc" class="field-input tabular" type="number" step="0.1" value="${latest.imc}">
+          </div>
+        </div>
+        <div class="field-row-2">
+          <div class="field-group">
+            <label class="field-label" for="naWaist">Cintura (cm)</label>
+            <input id="naWaist" class="field-input tabular" type="number" step="0.5" value="${latest.waist || 73}">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="naAbdomen">Abdômen (cm)</label>
+            <input id="naAbdomen" class="field-input tabular" type="number" step="0.5" value="${latest.abdomen || 76}">
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="naFolds">Somatório de Dobras (mm)</label>
+          <input id="naFolds" class="field-input tabular" type="number" step="1" value="${latest.skinfoldsSum}">
+        </div>
+        <button class="btn-pink" type="button" id="saveNewAsBtn">Salvar avaliação</button>
+      `);
+
+      document.getElementById('saveNewAsBtn').addEventListener('click', () => {
+        const w = parseFloat(document.getElementById('naWeight').value);
+        const f = parseFloat(document.getElementById('naFat').value);
+        const lean = parseFloat(document.getElementById('naLean').value);
+        const imc = parseFloat(document.getElementById('naImc').value) || Math.round((w / (1.57 * 1.57)) * 10) / 10;
+        const folds = parseFloat(document.getElementById('naFolds').value) || latest.skinfoldsSum;
+        if (isNaN(w) || isNaN(f) || isNaN(lean)) {
+          showToast('Preencha peso, % gordura e massa livre válidos.');
+          return;
+        }
+        state.assessments.push({
+          date: document.getElementById('naDate').value.trim() || todayStr,
+          weight: w,
+          height: 157,
+          imc,
+          rcq: latest.rcq,
+          cmb: latest.cmb,
+          fatPct: f,
+          fatClass: f < 25 ? 'Adequada' : (f < 28 ? 'Alta I' : 'Alta II'),
+          fatMass: Math.round((w - lean) * 10) / 10,
+          residualMass: latest.residualMass,
+          leanMass: lean,
+          skinfoldsSum: folds,
+          density: latest.density,
+          waist: parseFloat(document.getElementById('naWaist').value) || latest.waist,
+          abdomen: parseFloat(document.getElementById('naAbdomen').value) || latest.abdomen
+        });
+        saveState();
+        closeModal();
+        renderSaude();
+        showToast('Nova avaliação registrada!');
+      });
+    }
+
+    function renderSaude() {
+      const tabs = ['Resumo', 'Composição', 'Dobras', 'Medidas'];
+      const first = state.assessments[0];
+      const latest = state.assessments[state.assessments.length - 1];
+      let bodyHtml = '';
+
+      if (saudeTab === 'Resumo') {
+        const slides = [
+          {
+            title: 'Recomposição em destaque',
+            sub: `${first.date} → ${latest.date}`,
+            text: `Você ganhou +${fmtNum(latest.leanMass - first.leanMass)} kg de Massa Livre de Gordura (${fmtNum(first.leanMass)} → ${fmtNum(latest.leanMass)} kg) e eliminou ${fmtNum(latest.fatMass - first.fatMass)} kg de Massa de Gordura (${fmtNum(first.fatMass)} → ${fmtNum(latest.fatMass)} kg) entre outubro e dezembro!`
+          },
+          {
+            title: 'Queda expressiva de gordura',
+            sub: 'Evolução de Dobras & % Gordura',
+            text: `Seu % de Gordura caiu de ${fmtNum(first.fatPct)}% para ${fmtNum(latest.fatPct)}% (${fmtNum(latest.fatPct - first.fatPct)}%), saindo de Muito alta para ${latest.fatClass}, com redução de ${latest.skinfoldsSum - first.skinfoldsSum} mm no somatório de dobras (${first.skinfoldsSum} → ${latest.skinfoldsSum} mm).`
+          },
+          {
+            title: 'Medidas mais enxutas',
+            sub: 'Cintura, Abdômen & Quadril',
+            text: `Menos ${Math.abs((latest.waist || 73) - (first.waist || 78))} cm na Cintura (${first.waist || 78} → ${latest.waist || 73} cm), menos ${Math.abs((latest.abdomen || 76) - (first.abdomen || 81))} cm no Abdômen (${first.abdomen || 81} → ${latest.abdomen || 76} cm) e Quadril mantido em 101 cm!`
+          }
+        ];
+        const s = slides[insightSlide] || slides[0];
+
+        const maxWeight = Math.max(...state.assessments.map((a) => a.weight), 72);
+        const barsHtml = state.assessments.map((a) => {
+          const totalH = Math.round((a.weight / maxWeight) * 140);
+          const leanH = Math.round((a.leanMass / a.weight) * totalH);
+          const fatH = Math.max(18, totalH - leanH);
+          return `
+            <div class="bar-col">
+              <span class="bar-total-label tabular">${fmtNum(a.weight)}</span>
+              <div class="bar-stack" style="height:${totalH}px;">
+                <div class="bar-seg-lean" style="height:${leanH}px;">${fmtNum(a.leanMass)}</div>
+                <div class="bar-seg-fat" style="height:${fatH}px;">${fmtNum(a.fatMass)}</div>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        const datesRowHtml = state.assessments.map((a) => `<div class="bar-date-lbl">${a.date.slice(0, 5)}</div>`).join('');
+
+        bodyHtml = `
+          <section class="insight-card">
+            <div class="insight-header">
+              <div class="sparkle-circle">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg>
+              </div>
+              <div>
+                <h2 class="insight-title">${s.title}</h2>
+                <p class="insight-sub">${s.sub}</p>
+              </div>
+            </div>
+            <p class="insight-text">${s.text}</p>
+            <button class="btn-pink" type="button" id="newAssessmentBtn">Registrar nova avaliação</button>
+          </section>
+
+          <div class="carousel-dots">
+            ${slides.map((_, i) => `<button class="carousel-dot ${i === insightSlide ? 'active' : ''}" type="button" data-slide="${i}" aria-label="Slide ${i + 1}"></button>`).join('')}
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">Desempenho atual (${latest.date})</h2>
+          </div>
+
+          <div class="rings-grid">
+            <div class="ring-item">
+              ${buildRingSvg((latest.leanMass / latest.weight) * 100, '#10B981', `${fmtNum(latest.leanMass)}kg`, `+${fmtNum(latest.leanMass - first.leanMass)}kg`)}
+              <span class="ring-label">Massa Livre</span>
+            </div>
+            <div class="ring-item">
+              ${buildRingSvg(latest.fatPct * 2, '#f85a69', `${fmtNum(latest.fatPct)}%`, `${fmtNum(latest.fatPct - first.fatPct)}%`)}
+              <span class="ring-label">Gordura</span>
+            </div>
+            <div class="ring-item">
+              ${buildRingSvg((latest.skinfoldsSum / 220) * 100, '#F59E0B', `${latest.skinfoldsSum}mm`, `${latest.skinfoldsSum - first.skinfoldsSum}mm`)}
+              <span class="ring-label">Dobras</span>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">Evolução da Composição</h2>
+          </div>
+
+          <section class="chart-card">
+            <div class="chart-legend">
+              <span><i class="legend-dot" style="background:var(--pink);"></i>Massa Livre (kg)</span>
+              <span><i class="legend-dot" style="background:#FBBF24;"></i>Massa Gordurosa (kg)</span>
+            </div>
+            <div class="stacked-bars-wrap">${barsHtml}</div>
+            <div class="bar-dates-row">${datesRowHtml}</div>
+          </section>
+        `;
+      } else if (saudeTab === 'Composição') {
+        const rows = [
+          { lbl: 'Peso atual (kg)', vals: ['68,7', '67,2', '66,9'], delta: '-1,8', good: true },
+          { lbl: 'Altura (cm)', vals: ['157', '157', '157'], delta: '0', neutral: true },
+          { lbl: 'IMC (Sobrepeso)', vals: ['27,9', '27,3', '27,1'], delta: '-0,8', good: true },
+          { lbl: 'RCQ (Moderado)', vals: ['0,77', '0,71', '0,72'], delta: '-0,05', good: true },
+          { lbl: 'CMB (Adequado)', vals: ['22,2', '21,3', '22,4'], delta: '+0,2', good: true },
+          { lbl: '% Gordura', vals: ['32,5%', '30,5%', '27,8%'], delta: '-4,7%', good: true },
+          { lbl: 'Classif. % Gord.', vals: ['Muito alta', 'Alta III', 'Alta II'], delta: '↓', good: true },
+          { lbl: 'Massa Gordura (kg)', vals: ['22,3', '20,5', '18,6'], delta: '-3,7', good: true },
+          { lbl: 'Massa Residual (kg)', vals: ['14,4', '14,0', '14,0'], delta: '-0,4', neutral: true },
+          { lbl: 'Massa Livre (kg)', vals: ['46,4', '46,7', '48,3'], delta: '+1,9', good: true },
+          { lbl: 'Somatório Dobras', vals: ['197', '179', '157'], delta: '-40mm', good: true },
+          { lbl: 'Densidade (g/mL)', vals: ['1,023', '1,028', '1,034'], delta: '+0,011', good: true }
+        ];
+        bodyHtml = `
+          <div class="card" style="padding:12px;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Parâmetro</th><th class="num">06/10</th><th class="num">05/11</th><th class="num">18/12</th><th class="num">Evol.</th></tr>
+                </thead>
+                <tbody>
+                  ${rows.map((r) => `
+                    <tr>
+                      <td style="font-weight:700;">${r.lbl}</td>
+                      <td class="num tabular">${r.vals[0]}</td>
+                      <td class="num tabular">${r.vals[1]}</td>
+                      <td class="num tabular" style="font-weight:800;">${r.vals[2]}</td>
+                      <td class="num"><span class="delta-pill ${r.neutral ? 'neutral' : 'good'}">${r.delta}</span></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else if (saudeTab === 'Dobras') {
+        bodyHtml = `
+          <div class="card" style="padding:12px;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Dobra (mm)</th><th class="num">06/10</th><th class="num">05/11</th><th class="num">18/12</th><th class="num">Var.</th></tr>
+                </thead>
+                <tbody>
+                  ${SKINFOLDS_DATA.map((d) => {
+                    const diff = d.v3 - d.v1;
+                    return `
+                      <tr>
+                        <td style="font-weight:700;">${d.name}</td>
+                        <td class="num tabular">${d.v1}</td>
+                        <td class="num tabular">${d.v2}</td>
+                        <td class="num tabular" style="font-weight:800;">${d.v3}</td>
+                        <td class="num"><span class="delta-pill ${diff < 0 ? 'good' : 'neutral'}">${diff > 0 ? '+' : ''}${diff}</span></td>
+                      </tr>
+                    `;
+                  }).join('')}
+                  <tr style="background:var(--surface-soft);">
+                    <td style="font-weight:800;color:var(--pink-dark);">Somatório Total</td>
+                    <td class="num tabular" style="font-weight:800;">197</td>
+                    <td class="num tabular" style="font-weight:800;">179</td>
+                    <td class="num tabular" style="font-weight:800;color:var(--pink-dark);">157</td>
+                    <td class="num"><span class="delta-pill good">-40 mm</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div class="card" style="padding:12px;">
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr><th>Circunferência (cm)</th><th class="num">06/10</th><th class="num">05/11</th><th class="num">18/12</th><th class="num">Var.</th></tr>
+                </thead>
+                <tbody>
+                  ${CIRCUMFERENCES_DATA.map((c) => {
+                    const diff = Math.round((c.v3 - c.v1) * 10) / 10;
+                    return `
+                      <tr>
+                        <td style="font-weight:700;">${c.name}</td>
+                        <td class="num tabular">${fmtNum(c.v1, c.v1 % 1 ? 1 : 0)}</td>
+                        <td class="num tabular">${fmtNum(c.v2, c.v2 % 1 ? 1 : 0)}</td>
+                        <td class="num tabular" style="font-weight:800;">${fmtNum(c.v3, c.v3 % 1 ? 1 : 0)}</td>
+                        <td class="num"><span class="delta-pill ${diff < 0 ? 'good' : 'neutral'}">${diff > 0 ? '+' : ''}${diff}</span></td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      const main = document.getElementById('mainView');
+      main.innerHTML = `
+        <header class="hero-header" style="padding-bottom:10px;">
+          <div class="top-bar">
+            <h1 class="page-title">Saúde</h1>
+            <div class="top-actions">
+              <button class="circle-hero-btn" type="button" id="saudeMenuBtn" aria-label="Opções">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="sub-tabs">
+            ${tabs.map((t) => `<button class="sub-tab-btn ${saudeTab === t ? 'active' : ''}" type="button" data-saudetab="${t}">${t}</button>`).join('')}
+          </div>
+        </header>
+        <div class="screen-body">${bodyHtml}</div>
+      `;
+
+      document.getElementById('saudeMenuBtn').addEventListener('click', openOptionsMenu);
+      main.querySelectorAll('[data-saudetab]').forEach((btn) => {
+        btn.addEventListener('click', () => { saudeTab = btn.dataset.saudetab; renderSaude(); });
+      });
+      const newAsBtn = document.getElementById('newAssessmentBtn');
+      if (newAsBtn) newAsBtn.addEventListener('click', openNewAssessmentModal);
+      main.querySelectorAll('[data-slide]').forEach((dot) => {
+        dot.addEventListener('click', () => { insightSlide = parseInt(dot.dataset.slide, 10); renderSaude(); });
+      });
+    }
+
+    /* ==========================================================================
+       10. NAVEGAÇÃO PRINCIPAL & INICIALIZAÇÃO
+       ========================================================================== */
+    function switchNav(navId) {
+      currentNav = navId;
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.nav === navId);
+      });
+      renderCurrentScreen();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function renderCurrentScreen() {
+      if (currentNav === 'inicio') renderInicio();
+      else if (currentNav === 'treinos') renderTreinos();
+      else renderSaude();
+    }
+
+    document.querySelectorAll('.nav-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchNav(btn.dataset.nav));
+    });
+
+    renderCurrentScreen();
+  </script>
+</body>
+</html>
