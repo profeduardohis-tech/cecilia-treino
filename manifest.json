@@ -1,0 +1,27 @@
+{
+  "name": "Catarina Fit — Plano de Treinamento",
+  "short_name": "Catarina Fit",
+  "description": "Plano de treinamento semanal, técnicas avançadas e acompanhamento corporal de Catarina Nunes.",
+  "dir": "ltr",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FFF2F4",
+  "theme_color": "#f85a69",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
